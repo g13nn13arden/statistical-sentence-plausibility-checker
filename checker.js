@@ -101,10 +101,12 @@
     showStatus("Downloading the browser Java runtime…");
     await loadRuntime();
     await window.cheerpjInit({version: 8, status: "none"});
+    console.info("SSPC: Java runtime ready", mode);
     showStatus("Starting the " + mode.toLowerCase() + " Java checker…");
     const jarName = "Project" + mode + ".jar";
     window.cheerpOSAddStringFile("/str/" + jarName, resources.find(([name]) => name === jarName)[1]);
     lib = await window.cheerpjRunLibrary("/str/" + jarName);
+    console.info("SSPC: application library ready", mode);
     const FileOutputStream = await lib.java.io.FileOutputStream;
     for (const [name, bytes] of resources) {
       if (name === jarName) continue;
@@ -112,6 +114,7 @@
       try { await file.write(new Int8Array(bytes)); }
       finally { await file.close(); }
     }
+    console.info("SSPC: demonstration files copied", mode);
 
     if (lite) {
       const ByteArrayOutputStream = await lib.java.io.ByteArrayOutputStream;
@@ -119,13 +122,17 @@
       const System = await lib.java.lang.System;
       stream = await new ByteArrayOutputStream();
       await System.setOut(await new PrintStream(stream, true, "UTF-8"));
+      console.info("SSPC: lite console ready");
     }
     window.cheerpjCreateDisplay(540, lite ? 180 : 430, document.getElementById("java-display"));
     const Main = await lib[lite ? "Main" : "Application"];
+    console.info("SSPC: main class ready", mode);
     const JavaClass = await lib.java.lang.Class;
     const ReflectArray = await lib.java.lang.reflect.Array;
     const args = await ReflectArray.newInstance(await JavaClass.forName("java.lang.String"), 0);
+    console.info("SSPC: calling original main", mode);
     await Main.main(args);
+    console.info("SSPC: original main returned", mode);
     const Frame = await lib.java.awt.Frame;
     const frames = await Frame.getFrames();
     for (let i = 0; i < frames.length; i++) if (await frames[i].isVisible()) { frame = frames[i]; break; }
