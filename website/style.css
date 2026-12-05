@@ -22,3 +22,10 @@
 
 /* Keep the original runtime notice at its intended size. */
 #java-display{font-size:13px}
+
+
+/* Place the Glenn explanation across both mathematical columns. */
+.equation-section>.glenn-formula{grid-column:1/-1;min-width:0;border:1px solid #dceced;border-radius:4px;padding:24px 28px}
+.equation-section>.glenn-formula h4{font-size:17px;font-weight:600;color:#4b8588}
+.equation-section>.glenn-formula>p{font-size:16px;line-height:1.75;color:#49666b}
+@media(max-width:580px){.equation-section>.glenn-formula{padding:20px 18px}}
