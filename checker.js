@@ -2,12 +2,14 @@
 "use strict";
 (() => {
   const lite = new URLSearchParams(location.search).get("app") === "lite";
+  const embedded = new URLSearchParams(location.search).get("embed") === "1";
+  document.documentElement.classList.toggle("embedded", embedded);
   const mode = lite ? "Lite" : "Full";
   const status = document.getElementById("status");
   const indicator = document.getElementById("status-indicator");
   const result = document.getElementById("result");
   const examples = [...document.querySelectorAll("[data-example]")];
-  let input, output, frame, lib, stream, polling = false;
+  let input, output, frame, lib, stream, polling = false, queuedSentence = null;
 
   document.title = mode + " Checker | Glenn Barden, 2010";
   document.getElementById("app-title").textContent = mode + " Checker — browser demonstration";
@@ -69,14 +71,25 @@
     }
   }
 
+  async function loadSentence(sentence) {
+    if (!input) { queuedSentence = sentence; return; }
+    await clearThroughOriginalMenu();
+    if (stream) await stream.reset();
+    await input.setText(sentence);
+    await input.requestFocusInWindow();
+    result.textContent = "Example loaded. Select Spell Check, then Likelihood Check in the Java window.";
+  }
   for (const button of examples) button.addEventListener("click", async () => {
     try {
-      await clearThroughOriginalMenu();
-      if (stream) await stream.reset();
-      await input.setText(button.dataset.example);
-      await input.requestFocusInWindow();
-      result.textContent = "Example loaded. Select Spell Check, then Likelihood Check in the Java window.";
+      await loadSentence(button.dataset.example);
     } catch (error) { showStatus(await errorText(error), "error"); }
+  });
+  window.addEventListener("message", async event => {
+    if (!embedded || event.origin !== location.origin || event.source !== window.parent) return;
+    if (event.data?.type === "sspc-load-example" && typeof event.data.sentence === "string" && event.data.sentence.length <= 200) {
+      try { await loadSentence(event.data.sentence); }
+      catch (error) { showStatus(await errorText(error), "error"); }
+    }
   });
 
   async function updateResult() {
@@ -101,12 +114,10 @@
     showStatus("Downloading the browser Java runtime…");
     await loadRuntime();
     await window.cheerpjInit({version: 8, status: "none"});
-    console.info("SSPC: Java runtime ready", mode);
-    showStatus("Starting the " + mode.toLowerCase() + " Java checker…");
+    showStatus("Starting the " + mode.toLowerCase() + " Java checker. The first launch may take a few minutes…");
     const jarName = "Project" + mode + ".jar";
     window.cheerpOSAddStringFile("/str/" + jarName, resources.find(([name]) => name === jarName)[1]);
     lib = await window.cheerpjRunLibrary("/str/" + jarName);
-    console.info("SSPC: application library ready", mode);
     const FileOutputStream = await lib.java.io.FileOutputStream;
     for (const [name, bytes] of resources) {
       if (name === jarName) continue;
@@ -114,7 +125,6 @@
       try { await file.write(new Int8Array(bytes)); }
       finally { await file.close(); }
     }
-    console.info("SSPC: demonstration files copied", mode);
 
     if (lite) {
       const ByteArrayOutputStream = await lib.java.io.ByteArrayOutputStream;
@@ -122,17 +132,13 @@
       const System = await lib.java.lang.System;
       stream = await new ByteArrayOutputStream();
       await System.setOut(await new PrintStream(stream, true, "UTF-8"));
-      console.info("SSPC: lite console ready");
     }
     window.cheerpjCreateDisplay(540, lite ? 180 : 430, document.getElementById("java-display"));
     const Main = await lib[lite ? "Main" : "Application"];
-    console.info("SSPC: main class ready", mode);
     const JavaClass = await lib.java.lang.Class;
     const ReflectArray = await lib.java.lang.reflect.Array;
     const args = await ReflectArray.newInstance(await JavaClass.forName("java.lang.String"), 0);
-    console.info("SSPC: calling original main", mode);
     await Main.main(args);
-    console.info("SSPC: original main returned", mode);
     const Frame = await lib.java.awt.Frame;
     const frames = await Frame.getFrames();
     for (let i = 0; i < frames.length; i++) if (await frames[i].isVisible()) { frame = frames[i]; break; }
@@ -144,6 +150,8 @@
     showStatus(mode + " Checker is ready. Choose an example, or type in the Java window below.", "ready");
     document.getElementById("loading-note").textContent = "Demonstration data is loaded automatically. You can use the original application buttons and menus.";
     result.textContent = "Ready. Choose an example or enter a sentence, then select Spell Check.";
+    if (embedded) window.parent.postMessage({type:"sspc-ready"}, location.origin);
+    if (queuedSentence) { const sentence = queuedSentence; queuedSentence = null; await loadSentence(sentence); }
     setInterval(updateResult, 450);
   }
   start().catch(async error => {

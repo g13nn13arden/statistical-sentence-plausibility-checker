@@ -3,13 +3,13 @@
 **Glenn Barden · BSc Computer Science · King's College London · 2010 · Mark: 81%**
 
 [Visit the project website](https://g13nn13arden.github.io/statistical-sentence-plausibility-checker/)
-— [Full Checker](https://g13nn13arden.github.io/statistical-sentence-plausibility-checker/checker.html?app=full)
+— [Full Checker](https://g13nn13arden.github.io/statistical-sentence-plausibility-checker/#checker)
 — [Lite Checker](https://g13nn13arden.github.io/statistical-sentence-plausibility-checker/checker.html?app=lite)
 
 This project investigated probabilistic language modelling and statistical
-smoothing for sentence plausibility. The website presents both original Java
-interfaces in a style inspired by the project's 2010 era, alongside accessible
-explanations and the dissertation.
+smoothing for sentence plausibility. The single-page website presents the research question, an animated mathematical
+walkthrough, the reported evaluation and an embedded full Java checker. Its light
+blue presentation retains a subtle reference to the project's 2010 era.
 
 ## Files
 
@@ -17,7 +17,7 @@ explanations and the dissertation.
 - [Full-system Java source](src/full/) — Application.java and TextFilter.java
 - [Lite-system Java source](src/lite/) — the ten original classes
 - [Demonstration data and compiled applications](data/)
-- index.html, checker.html, style.css and checker.js — the website
+- index.html, showcase.js, checker.html, checker.js and style.css — the website
 
 ## Original code, replacement data
 
@@ -51,3 +51,17 @@ Appendix F acknowledges adaptations for TextFilter/JFileFilter (java2s.com
 and the Sun Java forums), opening PDFs (rgagnon.com), text imports
 (java-tips.org) and ImageIcons (Sun's Swing tutorial). The full source
 acknowledgements and original listings remain in the dissertation.
+
+## Mathematical walkthrough and original findings
+
+The animated walkthrough illustrates the MLE, Plus-One and Witten–Bell equations
+in section 2.2 using the bundled demonstration counts. It is a mathematical
+explanation rather than a line-by-line reimplementation of the legacy Java.
+The observed-pair Witten–Bell example for "I made the plans" agrees with the
+original full Java application's result using those same counts.
+
+The site also reports the dissertation's original 100-sentence evaluation:
+53% Uniform, 77% Frequentist, 87% MLE, 79% Plus-One and 91% for both Witten–Bell
+and Glenn Smoothing. Those figures come from section 8.1.2 (printed page 61 / PDF
+page 70). The evaluation included development examples and was not an independent
+large-scale benchmark. They are not measurements from the replacement dataset.
