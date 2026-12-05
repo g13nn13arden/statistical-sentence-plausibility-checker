@@ -85,7 +85,7 @@
   loadCounts().catch(()=>{$("math-step-explanation").textContent="The example counts could not be loaded. Refresh the page to try the walkthrough; the equations and dissertation remain available.";});
   const frame=$("java-frame");let javaStarted=false,javaReady=false,pendingExample=null;
   function sendExample(){if(javaReady&&pendingExample){frame.contentWindow.postMessage({type:"sspc-load-example",...pendingExample},location.origin);pendingExample=null;}}
-  function launchJava(){pendingExample={sentence:samples[sentenceSelect.value],method:methodSelect.value};if(!javaStarted){javaStarted=true;$("java-launch-cover").hidden=true;frame.hidden=false;frame.src="checker.html?app=full&embed=1&v=5";}sendExample();}
+  function launchJava(){pendingExample={sentence:samples[sentenceSelect.value],method:methodSelect.value};if(!javaStarted){javaStarted=true;$("java-launch-cover").hidden=true;frame.hidden=false;frame.src="checker.html?app=full&embed=1&v=6";}sendExample();}
   $("launch-java").addEventListener("click",()=>launchJava());$("send-example").textContent="Load this sentence and model in the app →";$("send-example").setAttribute("href","#checker");$("send-example").addEventListener("click",event=>{event.preventDefault();launchJava();$("checker").scrollIntoView({behavior:reduceMotion?"auto":"smooth",block:"start"});});
   window.addEventListener("message",event=>{if(event.origin!==location.origin||event.source!==frame.contentWindow)return;if(event.data?.type==="sspc-ready"){javaReady=true;sendExample();}});
 })();
