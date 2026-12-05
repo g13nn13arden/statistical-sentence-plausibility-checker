@@ -29,3 +29,8 @@
 .equation-section>.glenn-formula h4{font-size:17px;font-weight:600;color:#4b8588}
 .equation-section>.glenn-formula>p{font-size:16px;line-height:1.75;color:#49666b}
 @media(max-width:580px){.equation-section>.glenn-formula{padding:20px 18px}}
+
+/* Keep the opening summary compact with discreet document and code links. */
+.paper-links{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.paper-links a{font-size:13px;line-height:1.65;color:#526f73}
+
