@@ -1,53 +1,53 @@
 # Statistical Sentence Plausibility Checker
 
-**Glenn Barden**  
-BSc Computer Science, King's College London  
-Final-year dissertation, 2010
+**Glenn Barden · BSc Computer Science · King's College London · 2010 · Mark: 81%**
 
-**Mark:** 81%
+[Visit the project website](https://g13nn13arden.github.io/statistical-sentence-plausibility-checker/)
+— [Full Checker](https://g13nn13arden.github.io/statistical-sentence-plausibility-checker/checker.html?app=full)
+— [Lite Checker](https://g13nn13arden.github.io/statistical-sentence-plausibility-checker/checker.html?app=lite)
 
-This dissertation investigated probabilistic language modelling and
-statistical smoothing approaches for assessing whether sentences are
-linguistically plausible. The work included corpus-based analysis,
-implementation and comparison of alternative probability-estimation
-techniques, experimental testing, and critical evaluation.
+This project investigated probabilistic language modelling and statistical
+smoothing for sentence plausibility. The website presents both original Java
+interfaces in a style inspired by the project's 2010 era, alongside accessible
+explanations and the dissertation.
 
-This repository is provided as an archive of the original undergraduate
-dissertation.
-
-## Dissertation and recovered source
+## Files
 
 - [Original dissertation PDF](Statistical%20Sentence%20Plausibility%20Checker_Glenn%20Barden%20%282010%29.pdf)
-- **Full application:** [Application.java](src/full/Application.java) and [TextFilter.java](src/full/TextFilter.java)
-- **Lite application:** [ten Java classes](src/lite/)
-- [Listings as printed in Appendix F](archive/as-printed/) and [recovery notes](archive/README.md)
+- [Full-system Java source](src/full/) — Application.java and TextFilter.java
+- [Lite-system Java source](src/lite/) — the ten original classes
+- [Demonstration data and compiled applications](data/)
+- index.html, checker.html, style.css and checker.js — the website
 
-The Java files were recovered from Appendix F, rather than from the lost original
-project folder. The compilable copies restore PDF line wraps and typographic
-quotes. The original calculations, constants, thresholds, comments and desktop
-interface have been retained; no algorithm fixes or refactoring were made.
-The as-printed copies preserve the PDF's displayed text for comparison.
+## Original code, replacement data
 
-## Can the checker run again?
+The source was recovered from Appendix F of the dissertation, restoring PDF
+line wraps and typographic character delimiters so it could compile. The Java
+calculations, constants, thresholds and desktop interface logic have not been
+changed. The two source sets should be compiled separately.
 
-Both recovered versions compile. Compiled JARs are included in [docs/app/](docs/app/)
-and can be rebuilt with:
+The original dictionary and corpora could not be recovered. The four text
+files under data/ are **new synthetic demonstration data**, made from 155
+short example sentences with 338 distinct words and 541 distinct word pairs.
+Counts are scaled to the corpus totals already present in the original code;
+T.txt records distinct following-word counts. These files illustrate the
+application and do not reproduce the dissertation's results. The original
+software's quirks and limitations are retained.
 
-```sh
-python3 tools/build.py
-```
+The full JAR has recreated red/green/blank status icons. Every compiled Java
+class in both JARs is unchanged from the recovered builds. The browser adapter
+loads the supplied data, starts Java through [CheerpJ](https://cheerpj.com/),
+and displays the lite application's original console output on the page.
 
-**The original statistical data is still missing.** The dissertation identifies
-`Dictionary.txt`, `SingleCorpus.txt`, `DoubleCorpus.txt` and `T.txt`, but does not
-include their contents. These are needed for the full checker to produce its
-original results. No replacement data has been substituted.
+To run on a computer with Java installed, open a terminal in data/ and use
+java -jar ProjectFull.jar or java -jar ProjectLite.jar.
 
-A [browser launcher](docs/) is prepared for GitHub Pages. It runs the recovered
-Java application using CheerpJ, with the website code kept separate from the
-checker. It requires all four data files before allowing the application to start.
-If the originals are recovered, they can be added to [docs/data/](docs/data/) or
-selected locally through the launcher's file picker.
+The dissertation names the original Webs.com download page but does not show
+its design. This website is a new presentation inspired by that period.
 
-See [running and publishing instructions](RUNNING.md) for desktop use, GitHub
-Pages setup and the remaining limitations. The browser integration has not been
-verified end to end with the original dataset.
+## Historical acknowledgements
+
+Appendix F acknowledges adaptations for TextFilter/JFileFilter (java2s.com
+and the Sun Java forums), opening PDFs (rgagnon.com), text imports
+(java-tips.org) and ImageIcons (Sun's Swing tutorial). The full source
+acknowledgements and original listings remain in the dissertation.
